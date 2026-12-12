@@ -17,6 +17,10 @@ export const Person = sequelize.define("user", {
         value.at(0).toUpperCase() + value.slice(1).toLowerCase(),
       );
     },
+    get() {
+      const firstName = this.getDataValue("first_name");
+      return firstName.at(0).toUpperCase() + firstName.slice(1).toLowerCase();
+    },
   },
   last_name: {
     type: DataTypes.STRING,
