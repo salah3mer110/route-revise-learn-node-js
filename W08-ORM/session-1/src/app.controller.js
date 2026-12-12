@@ -11,10 +11,10 @@ const bootstrap = async (app, express) => {
 
   try {
     await Person.create({
-      first_name: "Salah",
-      last_name: "Amer",
+      first_name: "salah",
+      last_name: "amer",
       age: 23,
-      email: "salah@gmail.com",
+      email: "salahh@gmail.com",
     });
   } catch (error) {
     console.log(error.message);
