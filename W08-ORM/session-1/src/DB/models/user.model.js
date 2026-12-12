@@ -37,6 +37,12 @@ export const Person = sequelize.define("user", {
       );
     },
   },
+  fullname:{
+    type : DataTypes.VIRTUAL,
+    get(){
+      return this.first_name+" "+this.last_name;
+    }
+  },
   email: {
     type: DataTypes.STRING,
     unique: true,
@@ -44,6 +50,9 @@ export const Person = sequelize.define("user", {
       isEmail: {
         msg: "Must use email formate xyz@gmail.com",
       },
+    },
+    set(value) {
+      this.setDataValue("email", value.toLowerCase());
     },
   },
   age: {

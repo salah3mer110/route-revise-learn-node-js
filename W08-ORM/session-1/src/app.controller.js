@@ -10,12 +10,13 @@ const bootstrap = async (app, express) => {
   await syncTables();
 
   try {
-    await Person.create({
+    const user = await Person.create({
       first_name: "salah",
       last_name: "amer",
       age: 23,
-      email: "salahh@gmail.com",
+      email: "salahhh@gmail.com",
     });
+    console.log(user.fullname);
   } catch (error) {
     console.log(error.message);
   }
