@@ -1,0 +1,46 @@
+import { DataTypes } from "sequelize";
+import { sequelize } from "../connection.js";
+
+export const Person = sequelize.define("user", {
+  first_name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    validate: {
+      len: {
+        args: [3, 12],
+        msg: "first name must be between 3 to 12 characters",
+      },
+    },
+  },
+  last_name: {
+    type: DataTypes.STRING,
+    validate: {
+      len: {
+        args: [3, 12],
+        msg: "last name must be between 3 to 12 characters",
+      },
+    },
+  },
+  email: {
+    type: DataTypes.STRING,
+    unique: true,
+    validate: {
+      isEmail: {
+        msg: "Must use email formate xyz@gmail.com",
+      },
+    },
+  },
+  age: {
+    type: DataTypes.INTEGER,
+    validate: {
+      min: 14,
+      max: 100,
+      isEven(value) {
+        if (parseInt(value) % 2 !== 0)
+          throw new Error("age must be positive number");
+      },
+    },
+  },
+});
+
+// Person.sync()
