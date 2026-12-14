@@ -60,7 +60,7 @@ userRouter.delete("/:id", (req, res) => {
 
 app.use("/users", userRouter);
 
-app.all("/*splat", (req, res) => {
+app.all("/*splat", (_, res) => {
   return res.status(404).json({ message: "Not Found!" });
 });
 
