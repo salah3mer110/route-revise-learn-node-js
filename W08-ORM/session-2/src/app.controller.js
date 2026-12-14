@@ -1,5 +1,6 @@
 import { connectDB, syncTables } from "./DB/connection.js";
-
+import { User } from "./DB/models/user.model.js";
+import { Blog } from "./DB/models/blog.model.js";
 async function bootstrap(app, express) {
   app.use(express.json());
 

@@ -1,5 +1,6 @@
 import { DataTypes } from "sequelize";
 import { sequelize } from "../connection.js";
+import { User } from "./user.model.js";
 
 export const Blog = sequelize.define(
   "blog",
@@ -29,3 +30,6 @@ export const Blog = sequelize.define(
     paranoid: true, // add column deletedAt // soft delete
   },
 );
+
+Blog.belongsTo(User);
+User.hasMany(Blog);
