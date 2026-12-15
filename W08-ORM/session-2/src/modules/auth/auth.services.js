@@ -6,7 +6,11 @@ export const register = async (req, res) => {
   console.log({ data: req.body });
   // creation in DB
   // 1- build + save
-  const user = User.build(req.body);
+  // const user = User.build(req.body);
+  // await user.save();
+
+  // 2- instance + save
+  const user = new User(req.body);
   await user.save();
 
   return res.status(201).json({ success: true, user, created });
