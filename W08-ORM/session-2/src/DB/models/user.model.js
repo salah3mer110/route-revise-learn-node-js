@@ -59,7 +59,7 @@ export const User = sequelize.define("user", {
       const dobYear = new Date(value).getFullYear();
       const currYear = new Date().getFullYear();
       this.setDataValue("age", currYear - dobYear);
-      this.setDataValue("birth_date", value);
+      this.setDataValue("birthDate", value);
     },
   },
   age: {
