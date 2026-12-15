@@ -14,7 +14,25 @@ export const register = async (req, res) => {
   // await user.save();
 
   // 3- create
-  const user = await User.create(req.body);
+  // const user = await User.create(req.body);
+
+  // 4- bulkCreate => more than 1 user
+  const users = await User.bulkCreate([
+    {
+      email: "ss.tEst1@example.com",
+      userName: "ss123",
+      password: "12345678s",
+      birthDate: "2003-10-01",
+      gender: "female",
+    },
+    {
+      email: "fff.tEst1@example.com",
+      userName: "fff123",
+      password: "12345678s",
+      birthDate: "2003-10-01",
+      gender: "female",
+    },
+  ]);
 
   return res.status(201).json({ success: true, user, created });
 };
