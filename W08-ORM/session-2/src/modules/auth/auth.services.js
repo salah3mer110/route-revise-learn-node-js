@@ -18,33 +18,15 @@ export const register = async (req, res) => {
 };
 export const login = async (req, res) => {
   try {
-    // finders methods
-    // 1- findAll => returns all matched users
-    // const users = await User.findAll();
+    const { email, password } = req.body;
+    const user = await User.findOne({ where: { email } });
+    if (!user)
+      res.status(404).json({ success: false, message: "invlaid email!" });
 
-    // 2- findByPk => returns matched Pk
-    // const user = await User.findByPk(7);
+    if (user.password !== password)
+      res.status(400).json({ success: false, message: "invlaid password!" });
 
-    // 3- findOne => find first one matches
-    // const user = await User.findOne({ where: { userName: "salah123" } });
-
-    // 4- findOrCreate  => find if matched, else it creates the default
-    // const [user, created] = await User.findOrCreate({
-    //   where: { userName: "test" },
-    //   defaults: {
-    //     email: "test@gmail.com",
-    //     password: "12345",
-    //     userName: "test",
-    //   },
-    // });
-
-    // 5- findAndCountAll
-    const { count, rows } = await User.findAndCountAll({
-      where: { userName: "aya123" },
-      offset: 1,
-      limit: 1,
-    });
-    res.status(200).json({ success: true, count, rows });
+    res.status(200).json({ success: true, message: "successfully logged in!" });
   } catch (error) {
     res.status(500).json({ success: false, error });
   }
