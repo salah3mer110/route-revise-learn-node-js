@@ -29,16 +29,22 @@ export const login = async (req, res) => {
     // const user = await User.findOne({ where: { userName: "salah123" } });
 
     // 4- findOrCreate  => find if matched, else it creates the default
-    const [user, created] = await User.findOrCreate({
-      where: { userName: "test" },
-      defaults: {
-        email: "test@gmail.com",
-        password: "12345",
-        userName: "test",
-      },
-    });
+    // const [user, created] = await User.findOrCreate({
+    //   where: { userName: "test" },
+    //   defaults: {
+    //     email: "test@gmail.com",
+    //     password: "12345",
+    //     userName: "test",
+    //   },
+    // });
 
-    res.status(200).json({ success: true, user, created });
+    // 5- findAndCountAll
+    const { count, rows } = await User.findAndCountAll({
+      where: { userName: "aya123" },
+      offset: 1,
+      limit: 1,
+    });
+    res.status(200).json({ success: true, count, rows });
   } catch (error) {
     res.status(500).json({ success: false, error });
   }
