@@ -16,4 +16,14 @@ export const register = async (req, res) => {
     return res.status(505).json({ success: false, error });
   }
 };
-export const login = (req, res) => {};
+export const login = async (req, res) => {
+  try {
+    // finders methods
+    // 1- findAll => returns all users
+    const users = await User.findAll();
+
+    res.status(200).json({ success: true, users });
+  } catch (error) {
+    res.status(500).json({ success: false, error });
+  }
+};
