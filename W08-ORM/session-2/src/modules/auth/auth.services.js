@@ -26,9 +26,19 @@ export const login = async (req, res) => {
     // const user = await User.findByPk(7);
 
     // 3- findOne => find first one matches
-    const user = await User.findOne({ where: { userName: "salah123" } });
+    // const user = await User.findOne({ where: { userName: "salah123" } });
 
-    res.status(200).json({ success: true, user });
+    // 4- findOrCreate  => find if matched, else it creates the default
+    const [user, created] = await User.findOrCreate({
+      where: { userName: "test" },
+      defaults: {
+        email: "test@gmail.com",
+        password: "12345",
+        userName: "test",
+      },
+    });
+
+    res.status(200).json({ success: true, user, created });
   } catch (error) {
     res.status(500).json({ success: false, error });
   }
