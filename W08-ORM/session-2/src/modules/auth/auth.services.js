@@ -19,11 +19,14 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     // finders methods
-    // 1- findAll => returns all users
+    // 1- findAll => returns all matched users
     // const users = await User.findAll();
 
     // 2- findByPk => returns matched Pk
-    const user = await User.findByPk(2);
+    // const user = await User.findByPk(7);
+
+    // 3- findOne => find first one matches
+    const user = await User.findOne({ where: { userName: "salah123" } });
 
     res.status(200).json({ success: true, user });
   } catch (error) {
