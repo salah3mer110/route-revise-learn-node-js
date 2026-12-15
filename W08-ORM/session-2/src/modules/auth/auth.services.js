@@ -10,8 +10,11 @@ export const register = async (req, res) => {
   // await user.save();
 
   // 2- instance + save
-  const user = new User(req.body);
-  await user.save();
+  // const user = new User(req.body);
+  // await user.save();
+
+  // 3- create
+  const user = await User.create(req.body);
 
   return res.status(201).json({ success: true, user, created });
 };
