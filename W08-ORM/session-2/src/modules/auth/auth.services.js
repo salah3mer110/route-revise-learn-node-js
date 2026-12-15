@@ -20,9 +20,12 @@ export const login = async (req, res) => {
   try {
     // finders methods
     // 1- findAll => returns all users
-    const users = await User.findAll();
+    // const users = await User.findAll();
 
-    res.status(200).json({ success: true, users });
+    // 2- findByPk => returns matched Pk
+    const user = await User.findByPk(2);
+
+    res.status(200).json({ success: true, user });
   } catch (error) {
     res.status(500).json({ success: false, error });
   }
