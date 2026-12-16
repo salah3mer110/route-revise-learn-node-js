@@ -86,9 +86,18 @@ export const deleteBlog = async (req, res) => {
 
     // soft delete
     await blog.destroy({ where: { id } });
-    res
+    return res
       .status(200)
       .json({ success: true, message: "Blog deleted successfully!" });
+  } catch (error) {
+    res.status(500).json({ success: false, error });
+  }
+};
+
+export const allBlogs = async (req, res) => {
+  try {
+    const blogs = await Blog.findAll({ include: User });
+    return res.status(200).json({ success: true, data: blogs });
   } catch (error) {
     res.status(500).json({ success: false, error });
   }

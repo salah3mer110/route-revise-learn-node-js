@@ -9,4 +9,6 @@ router.patch("/:id", blogService.updateBlog);
 
 router.delete("/:id", blogService.deleteBlog);
 
+router.get("/", blogService.allBlogs);
+
 export default router;
