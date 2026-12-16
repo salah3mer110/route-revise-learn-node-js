@@ -7,4 +7,6 @@ router.post("/", blogService.createBlog);
 
 router.patch("/:id", blogService.updateBlog);
 
+router.delete("/:id", blogService.deleteBlog);
+
 export default router;
