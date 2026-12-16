@@ -2,13 +2,13 @@
 
 ### 1- build + save
 
-`const user = User.build(req.body);
-await user.save();`
+`const user = User.build(req.body);`
+`await user.save();`
 
 ### 2- instance + save
 
-`const user = new User(req.body);
-await user.save();`
+`const user = new User(req.body);`
+`await user.save();`
 
 ### 3- create
 
