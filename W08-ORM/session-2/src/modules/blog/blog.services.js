@@ -5,18 +5,59 @@ export const createBlog = async (req, res) => {
   // {title, content, userId}
   try {
     const { userId } = req.body;
+
     // check userId existence
     const user = await User.findByPk(userId);
     if (!user)
       res.status(404).json({ success: false, message: "user not found!" });
+
     const blog = await Blog.create(req.body, {
       fields: ["title", "content", "userId"],
     });
+
     return res.status(201).json({
       success: true,
       message: "Blog created successfully!",
       data: blog,
     });
+  } catch (error) {
+    res.status(500).json({ success: false, error });
+  }
+};
+
+export const updateBlog = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { userId } = req.body;
+
+    // check user existence
+    const user = await User.findByPk(userId);
+    if (!user)
+      return res
+        .status(404)
+        .json({ success: false, message: "user not found!" });
+
+    // check existence
+    const blog = await Blog.findByPk(id);
+
+    if (blog.userId !== Number(userId))
+      return res.status(403).json({
+        success: false,
+        message: `Blog does not belong to this user!`,
+      });
+
+    // update
+    const results = await blog.update({ ...req.body });
+
+    // check if updated
+    if (!results[0])
+      return res
+        .status(502)
+        .json({ success: false, message: "can't update blog!" });
+
+    return res
+      .status(200)
+      .json({ success: true, message: "blog updated successfully!" });
   } catch (error) {
     res.status(500).json({ success: false, error });
   }
