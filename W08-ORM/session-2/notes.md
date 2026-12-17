@@ -37,9 +37,9 @@ gender: "female",
 
 `const [user, created] = await User.upsert(req.body);`
 
-# ---------------------------------------#
+# ---------------------------------------
 
-# finders methods
+# finder methods
 
 ### 1- findAll => returns all matched users
 
